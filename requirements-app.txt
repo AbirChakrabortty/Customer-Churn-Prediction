@@ -1,0 +1,13 @@
+# Tested with Python 3.12. Run from the repository root.
+
+# Prediction and preprocessing. All three .pkl files use scikit-learn 1.7.1.
+scikit-learn==1.7.1
+numpy==2.3.5
+pandas==2.2.3
+scipy==1.18.1
+
+# FastAPI serves the HTML form and the JSON prediction endpoint.
+fastapi==0.168.0
+pydantic==2.14.4
+uvicorn==0.56.0
+
