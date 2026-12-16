@@ -1,12 +1,14 @@
 # ChurnScope · Customer Churn Prediction
 
+[Live Demo](https://churnscope-abir.onrender.com)
+
 This project estimates whether a telecom customer will leave the service. Enter 19 details about the customer, their contract, services and charges. The app returns **Churn** or **No Churn** and a score for the chance of leaving.
 
 The web form uses **FastAPI** and a **Random Forest** with 200 trees. The trained model, encoders and scaler are included, so you can try a prediction without downloading the dataset or retraining the model.
 
 ## Run the app locally
 
-Extract the ZIP first. Open a terminal in the extracted folder containing `app.py`. Use Python 3.12. The commands below install only the dependencies needed for prediction.
+Open a terminal in the project root directory. Use Python 3.12. The commands below install only the dependencies needed for prediction.
 
 **Windows PowerShell**
 
@@ -119,7 +121,7 @@ For the original training notebook, activate the virtual environment and run `py
 | `best_model.pkl`, `encoder.pkl`, `scaler.pkl` | Saved model and preprocessing objects built with scikit-learn 1.7.1. |
 | `Customer Churn Prediction .ipynb` | Data exploration, model tuning, evaluation and export. |
 | `requirements.txt` | Python dependencies for the app and notebook. |
-| `app.py` | Local launcher for the same FastAPI service. This replaces the old Flask prototype. |
+| `app.py` | Entry point for running the FastAPI application locally. |
 
 ## Usage notes
 
@@ -141,7 +143,7 @@ The example test checks the bundled model's original probability. Retraining can
 
 ## Deploy the Python app
 
-The included [Render Blueprint](https://render.com/docs/blueprint-spec) specifies one web service on the free plan. Put the contents of this folder at the root of a GitHub branch, including all three pickle files and `render.yaml`. Create a Blueprint from that branch and review the plan before deploying. Do not commit virtual environments, credentials or customer records.
+The application is configured for deployment on Render using `render.yaml`. The [Render Blueprint](https://render.com/docs/blueprint-spec) specifies one web service on the free plan. Create a Blueprint from the repository branch containing all three pickle files and review the plan before deploying. Do not commit virtual environments, credentials or customer records.
 
 For a [manual FastAPI deployment](https://render.com/docs/deploy-fastapi), use Python 3.12 and the following commands.
 
@@ -150,6 +152,3 @@ For a [manual FastAPI deployment](https://render.com/docs/deploy-fastapi), use P
 | Build | `python -m pip install -r requirements-app.txt` |
 | Start | `python -m uvicorn fastapi_app:app --host 0.0.0.0 --port $PORT --workers 1` |
 | Health check | `/health` |
-
-Before adding a link to a résumé, open it in a signed-out browser and check that the **New subscriber** example returns **25.5%**.
-
