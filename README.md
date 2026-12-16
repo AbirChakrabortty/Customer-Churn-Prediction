@@ -26,9 +26,21 @@ python3.12 -m venv .venv
 .venv/bin/python app.py
 ```
 
-Open [ChurnScope](http://127.0.0.1:8000/). The dashboard starts with a sample customer at **37%** churn risk. Choose **Load example** and then **New subscriber** to reproduce the notebook result. Change a field or select a contract bar to refresh the estimate. **Reset** restores the starting profile. Press **Ctrl+C** in the terminal to stop the server.
+Once the server starts, open one of these addresses on the same computer.
 
-The **Billing**, **Services** and **Personal** tabs cover the 19 inputs. The dashboard accepts 0–72 whole months and nonnegative charges up to $99,999,999 with at most two decimals. Switching off phone or internet service automatically fills the dependent fields. For the previous form with a manual Predict button, open [Classic](http://127.0.0.1:8000/classic).
+| Page | Local address |
+| --- | --- |
+| Dashboard | `http://127.0.0.1:8000/` |
+| Classic form | `http://127.0.0.1:8000/classic` |
+| API docs | `http://127.0.0.1:8000/docs` |
+
+Press **Ctrl+C** in the terminal to stop the local server.
+
+## Try the live demo
+
+Open [ChurnScope](https://churnscope-abir.onrender.com/). The dashboard starts with a sample customer at **37%** churn risk. Choose **Load example** and then **New subscriber** to reproduce the notebook result. Change a field or select a contract bar to refresh the estimate. **Reset** restores the starting profile.
+
+The **Billing**, **Services** and **Personal** tabs cover the 19 inputs. The dashboard accepts 0–72 whole months and nonnegative charges up to $99,999,999 with at most two decimals. Switching off phone or internet service automatically fills the dependent fields. For the previous form with a manual Predict button, open [Classic](https://churnscope-abir.onrender.com/classic).
 
 ## How ChurnScope uses the Python code
 
@@ -38,7 +50,7 @@ The server loads the original pickle files once. JavaScript updates the display 
 
 ## Try one prediction
 
-Open the [interactive API docs](http://127.0.0.1:8000/docs), expand **POST /predict**, and select **Try it out**. Replace the request body with the notebook example below and select **Execute**.
+Open the [interactive API docs](https://churnscope-abir.onrender.com/docs), expand **POST /predict**, and select **Try it out**. Replace the request body with the notebook example below and select **Execute**.
 
 ```json
 {
