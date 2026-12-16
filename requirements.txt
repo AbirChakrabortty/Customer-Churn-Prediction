@@ -1,16 +1,11 @@
-# Web Frameworks
+-r requirements-app.txt
 
-fastapi
+# Training notebook, plots and Jupyter kernel.
+matplotlib==3.11.2
+seaborn==0.13.2
+imbalanced-learn==0.14.0
+ipykernel==7.4.0
 
-Flask
-
-uvicorn
-
-
-
-# Machine Learning & Data Processing
-scikit-learn
-
-pandas
-
-numpy
+# Use the smaller CPU wheel on Linux x86-64. Both packages import as xgboost.
+xgboost-cpu==3.0.4 ; sys_platform == "linux" and platform_machine == "x86_64"
+xgboost==3.0.4 ; sys_platform != "linux" or platform_machine != "x86_64"
