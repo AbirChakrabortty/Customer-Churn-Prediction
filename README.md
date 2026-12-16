@@ -153,6 +153,3 @@ For a [manual FastAPI deployment](https://render.com/docs/deploy-fastapi), use P
 
 Before adding a link to a résumé, open it in a signed-out browser and check that the **New subscriber** example returns **25.5%**.
 
-## Source
-
-This copy updates the web app from [commit 7768280](https://github.com/AbirChakrabortty/Customer-Churn-Prediction/tree/7768280d52d3f482a330a145510857f1ff6126bd). It preserves the original training notebook, model, encoders and scaler.
